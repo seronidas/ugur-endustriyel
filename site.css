@@ -1625,20 +1625,32 @@ footer>.wrap:last-child {
 
 /* Duyarlı Tasarım */
 
-@media (max-width: 1050px) {
+@media (max-width: 1120px) {
   .wrap {
-    width: calc(100% - 56px);
+    width: calc(100% - 48px);
+  }
+
+  header>.wrap {
+    gap: 16px;
   }
 
   header>.wrap>a img {
-    height: 108px;
+    height: 84px;
   }
 
   header nav {
-    gap: 15px;
-    font-size: 13px;
+    gap: 11px;
+    font-size: 12.5px;
   }
 
+  header nav .btn {
+    padding: 0 13px;
+    min-height: 40px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 1050px) {
   main>section:first-child:has(figure) .wrap>div {
     gap: 26px;
   }
@@ -1656,12 +1668,40 @@ footer>.wrap:last-child {
   }
 
   footer>.wrap:first-child {
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 26px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
 
   footer>.wrap:first-child>div:last-child {
     justify-self: start;
+  }
+}
+
+@media (max-width: 960px) {
+  header nav {
+    display: none;
+  }
+
+  #menu-open {
+    width: 46px;
+    height: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--white);
+    cursor: pointer;
+  }
+
+  #menu-open span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
   }
 }
 
@@ -1689,30 +1729,8 @@ footer>.wrap:last-child {
     height: 82px;
   }
 
-  header nav {
-    display: none;
-  }
-
-  #menu-open {
-    width: 46px;
-    height: 42px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: var(--white);
-    cursor: pointer;
-  }
-
-  #menu-open span {
-    display: block;
-    width: 18px;
-    height: 2px;
-    background: var(--navy);
-    border-radius: 2px;
+  main>section:first-child:not(:has(nav))>svg {
+    opacity: 0.32;
   }
 
   main>section {
