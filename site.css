@@ -2026,6 +2026,27 @@ footer>.wrap:last-child {
   }
 }
 
+header nav .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  background: var(--surface-soft);
+  text-decoration: none;
+}
+
+header nav .lang-switch:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--white);
+}
+
 /* Mobil Sabit Ara / WhatsApp Çubuğu */
 #mobile-cta {
   display: none;

@@ -70,14 +70,22 @@
     const ad = String(data.get('ad') || '').trim();
     const grup = String(data.get('grup') || '').trim();
 
-    const lines = [
-      grup
-        ? `Merhaba Uğur Endüstriyel, ${grup} hakkında bilgi ve teklif almak istiyorum.`
-        : 'Merhaba Uğur Endüstriyel, ürünleriniz ve hizmetleriniz hakkında bilgi ve teklif almak istiyorum.',
-    ];
+    const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
+    const lines = isEn
+      ? [
+          grup
+            ? `Hello Uğur Endüstriyel, I would like information and a quote regarding ${grup}.`
+            : 'Hello Uğur Endüstriyel, I would like information and a quote regarding your products and services.',
+        ]
+      : [
+          grup
+            ? `Merhaba Uğur Endüstriyel, ${grup} hakkında bilgi ve teklif almak istiyorum.`
+            : 'Merhaba Uğur Endüstriyel, ürünleriniz ve hizmetleriniz hakkında bilgi ve teklif almak istiyorum.',
+        ];
 
     if (ad) {
-      lines.push('', `• Ad / Firma: ${ad}`);
+      lines.push('', isEn ? `• Name / Company: ${ad}` : `• Ad / Firma: ${ad}`);
     }
 
     const text = encodeURIComponent(lines.join('\n'));
