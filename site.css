@@ -906,7 +906,7 @@ main>section:first-child[data-theme="dark"] figure img {
 [data-grid] article:not(:has(figure)) small {
   display: inline-block;
   align-self: flex-start;
-  margin-bottom: 8px;
+  margin: 0 0 8px -10px;
   padding: 4px 10px;
   border-radius: 999px;
   background: #edf4fb;
@@ -917,6 +917,21 @@ main>section:first-child[data-theme="dark"] figure img {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.7;
+}
+
+[data-grid] article:not(:has(figure))>a {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+[data-grid] article:not(:has(figure))>a:hover {
+  color: var(--navy);
+  text-decoration: underline;
 }
 
 /* Numaralı Sistem Akışı (<ol>) */
